@@ -1,0 +1,30 @@
+﻿@{
+	ViewData["Title"] = "Course Details";
+}
+
+<h2 class="my-5 text-white pt-3">Course Attendance Details</h2>
+<div class="container" style="max-width:1100px;">
+
+	<table class="table table-hover mt-4 text-center" style="width:1000px">
+		<thead>
+			<tr>
+				<th style="font-weight:bold; color: #FFF; background-color: #1f79b6; border-top-left-radius: 15px; padding: 15px 0;">Date</th>
+				<th style="font-weight:bold; color: #FFF; background-color: #1f79b6; padding: 15px 0; border-top-right-radius: 15px;">Status</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var day in Model)
+			{
+				string color = day.Status == AttendanceStatus.Present
+				? "#1f79b6;"
+				: "#d7af4a;";
+
+				<tr>
+					<td style="color: #1a437c; font-weight:bold;">@day.Date?.ToString("dd/MM/yyyy")</td>
+					<td class="fw-bold" style="color: @color">@day.Status</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+
+</div>

@@ -1,0 +1,32 @@
+﻿.cardProfile {
+    max-width: 700px;
+    margin: 70px auto 0;
+    border-radius: 20px;
+    border: solid 1px white;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0px 25px rgba(255, 255, 255, 0.2);
+}
+p {
+    color: #1d79b6;
+    font-weight: bold;
+}
+strong {
+    color: #FFF;
+}
+
+.BScan {
+    background-color: #1d79b6;  
+    color: #FFF;
+    border-radius: 50%;
+}
+
+.icon {
+    background-color: #1d79b6;
+    padding: 7px 10px;
+    border-radius: 50%;
+}
+
+button{
+    background:none;
+    border:none;
+}

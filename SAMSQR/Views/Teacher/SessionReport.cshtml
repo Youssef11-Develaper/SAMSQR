@@ -1,0 +1,41 @@
+﻿@model SAMSQR.Models.Session
+
+@{
+    ViewData["Title"] = "Session Report";
+    @section Styles {
+		<link href="~/css/profile.css" rel="stylesheet" />
+		<link href="~/css/log.css" rel="stylesheet" />
+    }
+}
+
+<h2 class="text-white mt-5 pt-3">Session Report - @Model.Course?.CourseName</h2>
+
+<p><strong>Status:</strong> @Model.Status</p>
+<p><strong>Start:</strong> @Model.StartTime</p>
+<p><strong>End:</strong> @Model.EndTime</p>
+
+<hr />
+
+<h4 class="text-white">Attendance List</h4>
+
+<table class="table table-hover mb-5 table-striped">
+    <thead>
+        <tr class="text-center">
+            <th style="color: #FFF; background-color: #1f79b6; border-top-left-radius: 15px; padding: 15px 0;">Student Name</th>
+            <th style="color: #FFF; background-color: #1f79b6; padding: 15px 0;">Department</th>
+            <th style="color: #FFF; background-color: #1f79b6; padding: 15px 0; border-top-right-radius: 15px;">Attendance Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Attendances)
+        {
+            <tr class="text-center border-white">
+                <td style="color: #1f79b6; font-weight:bold;">@item.Student?.FullName</td>
+                <td style="color: #1f79b6; font-weight:bold;">@item.Student?.Department?.Name</td>
+                <td style="color: #1f79b6; font-weight:bold;">@item.AttendanceTime</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Teacher/MyCourse" class="bottonEnd fw-bold">Back to My Courses</a>

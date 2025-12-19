@@ -1,0 +1,71 @@
+﻿@model Course
+
+@{
+	ViewData["Title"] = "Create Students";
+	@section Styles {
+		<link href="~/css/admin/Create.css" rel="stylesheet" />
+	}
+}
+
+<form asp-action="CreateCourse" class="form container border border-2 rounded-3 py-4 px-5 mt-5 pt-3" method="post">
+	<h3 class="text-center text-white mb-5 mt-4">Add New Course</h3>
+	<div class="form-floating mb-4">
+		<input asp-for="CourseName" class="form-control fw-bold" autocomplete="username" aria-required="true" placeholder="" />
+		<label asp-for="CourseName" class="form-label fw-bold">Course Name</label>
+		<span asp-validation-for="CourseName" class="text-danger"></span>
+	</div>
+	<div class="form-floating mb-4">
+		<input asp-for="CourseCode" class="form-control fw-bold" autocomplete="username" aria-required="true" placeholder="" />
+		<label asp-for="CourseCode" class="form-label fw-bold">Course Code</label>
+		<span asp-validation-for="CourseCode" class="text-danger"></span>
+	</div>
+	<div class="from-group mb-4">
+		<select asp-for="Semester" class="form-control fw-bold" style="color: #1d79b6">
+			<option value="" selected disabled>
+				Semester?
+			</option>
+			<option value="1">
+				First
+			</option>
+			<option value="2">
+				Second
+			</option>
+		</select>
+		<span asp-validation-for="DepartmentId" class="text-danger"></span>
+	</div>
+	<div class="from-group mb-4">
+		<select asp-for="DepartmentId" asp-items="@ViewBag.DepartmentList" class="form-control fw-bold" style="color: #1d79b6">
+			<option value="" selected disabled>
+				Department?
+			</option>
+		</select>
+		<span asp-validation-for="DepartmentId" class="text-danger"></span>
+	</div>
+	<div class="from-group mb-4">
+		<select asp-for="classId" asp-items="@ViewBag.ClassList" class="form-control fw-bold" style="color: #1d79b6">
+			<option value="" selected disabled>
+				class?
+			</option>
+		</select>
+		<span asp-validation-for="classId" class="text-danger"></span>
+	</div>
+	<div class="from-group mb-4">
+		<select asp-for="DocterId" asp-items="@ViewBag.TeacherList" class="form-control fw-bold" style="color: #1d79b6">
+			<option value="" selected disabled>
+				Doctor?
+			</option>
+		</select>
+	</div>
+	<div class="from-group mb-4">
+		<select asp-for="Assistant" asp-items="@ViewBag.AssistantList" class="form-control fw-bold" style="color: #1d79b6">
+			<option value="" selected disabled>
+				Asisstent?
+			</option>
+		</select>
+	</div> 
+
+	<div class="form-group d-flex justify-content-center align-items-center">
+		<button type="submit" class="link me-4">Save</button>
+		<a asp-action="AllSystem" class="link">Cancel</a>
+	</div>
+</form>

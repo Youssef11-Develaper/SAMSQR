@@ -1,0 +1,24 @@
+﻿.navbar {
+    background-color: #FFF;
+    height: 70px;
+    margin: 20px auto;
+    border-radius: 16px;
+    max-width: 1300px
+}
+
+.login-button {
+    background-color: #1d79b6;
+    border: none;
+    color: #FFF;
+    padding: 8px 25px;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 50px;
+}
+
+    .login-button:hover {
+        background-color: #A9D6E5;
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.9);
+    }

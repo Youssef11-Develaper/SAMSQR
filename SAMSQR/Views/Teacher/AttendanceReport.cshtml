@@ -1,0 +1,63 @@
+﻿@using SAMSQR.ViewModel
+@model AttendanceReportVm
+
+@{
+	ViewData["Title"] = "Attendance Report";
+}
+
+<h2 class="my-5 text-white pt-3">@Model.CourseName - Attendance Report</h2>
+<div class="container" style="max-width:1100px;">
+	<table class="table table-hover mt-3">
+		<thead>
+			<tr class="text-center">
+				<th style="color: #FFF; background-color: #1f79b6; border-top-left-radius: 15px; padding: 15px 0;">Student</th>
+				@foreach (var session in Model.Sessions)
+				{
+					<th style="color: #FFF; background-color: #1f79b6; padding: 15px 0;">@session.Date.ToString("dd/MM")</th>
+				}
+				<th style="color: #FFF; background-color: #1f79b6; padding: 15px 0;"> Present</th>
+				<th style="color: #FFF; background-color: #1f79b6; padding: 15px 0;"> Absent</th>
+				<th style="color: #FFF; background-color: #1f79b6; padding: 15px 0;"> Waring</th>
+				<th style="color: #FFF; background-color: #1f79b6; padding: 15px 0; border-top-right-radius: 15px;">Deduction</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var student in Model.Sessions
+						.SelectMany(s => s.Students)
+						.GroupBy(s => s.StudentName)
+						.Select(g => g.First()))
+			{
+				<tr class="text-center border-white">
+					<td style="color: #1f79b6; font-weight:bold;">@student.StudentName</td>
+
+					@foreach (var session in Model.Sessions)
+					{
+						var status = session.Students
+						.FirstOrDefault(s => s.StudentName == student.StudentName)?.Status;
+
+						string color = status == AttendanceStatus.Present
+						? "#1f79b6;"
+						: "#d7af4a;";
+
+						<td style="color: @color font-weight:bold;">@status</td>
+					}
+
+				<td style="color: #1f79b6; font-weight:bold;">
+					@Model.Sessions.Count(s => s.Students
+										.FirstOrDefault(st => st.StudentName == student.StudentName)?.Status == AttendanceStatus.Present)
+				</td>
+				<td style="color: #d7af4a; font-weight:bold;">
+					@Model.Sessions.Count(s => s.Students
+										.FirstOrDefault(st => st.StudentName == student.StudentName)?.Status == AttendanceStatus.Absent)
+				</td>
+				<td class="fw-bold">
+					@(student.WarningCount == 0 ? "No" :
+										student.WarningCount == 1 ? "1" : "2")
+				</td>
+				<td class="text-danger fw-bold">-@student.GradeDeduction</td>
+
+			</tr>
+						}
+		</tbody>
+	</table>
+</div>

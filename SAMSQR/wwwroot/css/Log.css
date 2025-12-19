@@ -1,0 +1,25 @@
+﻿.botton {
+    background-color: #1d79b6;
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: #FFF;
+    border:0;
+}
+
+
+    .botton:hover{
+        background-color: #A9D6E5;
+    }
+
+.bottonEnd {
+        background-color: #FFF;
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: #1d79b6;
+    border: 0;
+}
+
+
+    .bottonEnd:hover {
+    background-color: #A9D6E5;
+    }

@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Scan Attendance";
+}
+
+<h2 class="text-center my-5 text-white">Please scan the code from the doctore's office</h2>
+
+<div class="text-center pt-5">
+    <div id="reader" style="width: 400px; margin: 0 auto;"></div>
+    <div id="result" class="mt-3 fw-bold"></div>
+</div>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+    let userLat = null, userLng = null;
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+            userLat = pos.coords.latitude;
+            userLng = pos.coords.longitude;
+            console.log("The site is retriveved:", userLat, userLng);
+        }, err => console.log("Location fetch faild"));
+    }
+    const html5QrCode = new Html5Qrcode("reader");
+    const config = { fps: 10, qrbox: { width: 300, height: 300 } };
+
+    html5QrCode.start(
+        { facingMode: "environment" },
+        config,
+        async (decodedText) => {
+            document.getElementById("result").innerHTML = "Attendance is being recorded...";
+
+            let lat = null, lng = null;
+            if (navigator.geolocation) {
+                await new Promise(resolve => {
+                    navigator.geolocation.getCurrentPosition(pos => {
+                        lat = pos.coords.latitude;
+                        lng = pos.coords.longitude;
+                        resolve();
+                    }, () => resolve());
+                });
+            }
+
+            const response = await fetch('/api/Attendance/ScanQR', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ QrContent: decodedText, Lat: lat, Lng: lng })
+            });
+
+            const data = await response.json();
+            document.getElementById("result").innerHTML =
+                `<div class="alert alert-success">${data.message}</div>`;
+
+            html5QrCode.stop();
+        },
+    );
+</script>

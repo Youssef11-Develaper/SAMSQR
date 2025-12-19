@@ -1,0 +1,28 @@
+﻿.form {
+    width: 500px;
+    border-radius: 16px;
+/*    background: rgba(255, 255, 255, 0.1);*/
+    backdrop-filter: blur(10px);
+/*    box-shadow: 0 0px 25px rgba(255, 255, 255, 0.2);*/
+}
+
+input, label {
+    color: #1d79b6;
+}
+
+.link {
+    background-color: #1d79b6;
+    border: none;
+    color: #FFF;
+    padding: 8px 25px;
+    text-align: center;
+    display: inline-block;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 50px;
+}
+
+    .link:hover {
+        background-color: #A9D6E5;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+    }

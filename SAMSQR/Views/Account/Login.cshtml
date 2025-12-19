@@ -1,0 +1,36 @@
+﻿@model SAMSQR.ViewModel.LoginVM
+
+@{
+	ViewData["Title"] = "Login";
+	@section Styles {
+		<link href="~/css/log.css" rel="stylesheet" />
+	}
+}
+<div class="d-flex align-items-center" style="height:78vh;">
+
+	<form asp-action="Login" class="container border border-2 rounded-3 shadow py-4 px-5 mt-3" style="width:500px" method="post">
+		<h2 class="text-center mb-5 text-white">Login</h2>
+
+		<div class="form-floating mb-4">
+			<input asp-for="Code" class="form-control" style="color: #1d79b6;" autocomplete="username" aria-required="true" placeholder="" />
+			<label asp-for="Code" class="form-label" style="color: #1d79b6;">Your Code</label>
+			<span asp-validation-for="Code" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-4">
+			<input asp-for="Password" class="form-control" style="color: #A9D6E5;" autocomplete="current-password" aria-required="true" type="password" placeholder="" />
+			<label asp-for="Password" class="form-label" style="color: #1d79b6;">Password</label>
+			<span asp-validation-for="Password" class="text-danger"></span>
+		</div>
+		<div class="checkbox mb-4">
+			<label asp-for="RememberMe" class="form-label" style="color: #A9D6E5;">
+				<input class="form-check-input" asp-for="RememberMe" />
+				@Html.DisplayNameFor(m => m.RememberMe)
+			</label>
+		</div>
+
+		<button type="submit" class="botton  me-3">Login</button>
+		<a asp-area="Account" asp-action="Register" class="botton">Register</a>
+
+	</form>
+
+</div>

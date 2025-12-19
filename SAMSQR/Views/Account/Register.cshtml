@@ -1,0 +1,38 @@
+﻿@using SAMSQR.ViewModel
+@model RegisterVM
+
+@{
+	ViewData["Title"] = "Register";
+	@section Styles {
+		<link href="~/css/log.css" rel="stylesheet" />
+	}
+}
+
+<div class="d-flex align-items-center" style="height:78vh;">
+
+	<form asp-action="Register" class="container border border-2 rounded-3 shadow py-4 px-5 mt-3" style="width:500px" method="post">
+		<h2 class="text-center text-white mb-5">Register</h2>
+		<div class="form-floating mb-4">
+			<input asp-for="Code" class="form-control" style="color: #1d79b6;" autocomplete="username" aria-required="true" placeholder="" />
+			<label asp-for="Code" class="form-label" style="color: #1d79b6;">Your Code</label>
+			<span asp-validation-for="Code" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-3">
+			<input asp-for="Password" type="password" style="color: #A9D6E5;" class="form-control" aria-required="true" placeholder="" />
+			<label asp-for="Password" style="color: #1d79b6;">Password</label>
+			<span asp-validation-for="Password" class="text-danger"></span>
+		</div>
+		<div class="form-floating mb-3">
+			<input asp-for="ConfirmPassword" type="password" class="form-control" style="color: #A9D6E5;" aria-required="true" placeholder="" />
+			<label asp-for="ConfirmPassword" style="color: #1d79b6;">Confirm Password</label>
+			<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+		</div>
+		@* <input type="hidden" asp-for="Role" value="@Model.Role"/> *@
+		<br />
+
+		<button type="submit" class="botton ">Register</button>
+
+	</form>
+
+</div>
+

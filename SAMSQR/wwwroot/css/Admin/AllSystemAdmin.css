@@ -1,0 +1,22 @@
+﻿a {
+    background-color: #1d79b6;
+    padding: 7px 10px;
+    border-radius: 20px;
+    color: #FFF;
+}
+
+    .Icon:hover, a:hover {
+        background-color: #A9D6E5;
+    }
+
+.card {
+    background-color: #FFF;
+}
+
+.Icon {
+    color: #1d79b6;
+}
+
+.textDepartment {
+    color: #A9D6E5;
+}

@@ -1,0 +1,79 @@
+﻿@using SAMSQR.Models.Role
+@using SAMSQR.ViewModel
+
+@model StudentProfileVM
+
+@{
+	ViewData["Title"] = "My Profile";
+	@section Styles {
+		<link href="~/css/profile.css" rel="stylesheet" />
+	}
+}
+
+<div class="cardProfile p-4">
+
+	<h2 class="text-center mb-3 text-white">Student Profile</h2>
+
+	<hr />
+
+	<div class="d-flex justify-content-between align-items-center">
+		<h3 class="text-white">@Model.FullName</h3>
+		<img src="~/image/profile.jpg" class="imgProfile" width="100px" />
+	</div>
+
+	<hr />
+
+	<h5 class="mx-auto py-2 fs-4 text-white">Academic Information</h5>
+	<p><strong>Student Code:</strong> @Model.StudentCode</p>
+	<p><strong>Department:</strong> @Model.Department</p>
+	<p><strong>Class:</strong> @Model.Class</p>
+	@* @if (User.IsInRole(clsRole.roleStudent))
+	{ *@
+		<p>
+			<strong>Scan:</strong> <a class="BScan p-2" asp-action="ScanAttendance"><i class="bi bi-camera-fill fs-5"></i></a>
+		</p>
+	@* } *@
+
+	<hr />
+	@if (Model.WarningCount > 0)
+	{
+		<div class="alert @(Model.WarningCount == 1 ? "alert-warning" : "alert-danger") text-center fw-bold fs-6 p-3 mb-4 shadow">
+			<i class="bi bi-exclamation-triangle-fill"></i>
+			You have received a <span style="font-size: 16px; color: #1f79b6;">@(Model.WarningCount == 1 ? "First warning" : "Second warning")</span> due to absence!
+			<br />
+			Your final grade has been by <span style="font-size: 16px; color: #1f79b6;">@Model.GradeDeduction point.</span>
+			<br />
+		</div>
+	}
+	else
+	{
+		<div class="alert text-center fw-bold" style="background-color: #A9D6E5;">
+			<i class="bi bi-check-circle-fill"></i> Your attendance is excellent, no warnings issued
+		</div>
+	}
+	<table class="table table-hover mt-4 text-center align-middle">
+		<thead>
+			<tr class="text-center">
+				<th style="color: #FFF; background-color: #1f79b6; border-top-left-radius: 15px;">Course</th>
+				<th style="color: #FFF; background-color: #1f79b6;">Present</th>
+				<th style="color: #FFF; background-color: #1f79b6;">Absent</th>
+				<th style="color: #FFF; background-color: #1f79b6;border-top-right-radius: 15px;">Details</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var c in Model.Courses)
+			{
+				<tr class="text-center border-white">
+					<td style="color: #1f79b6; font-weight:bold;">@c.CourseName</td>
+					<td style="color: #1f79b6; font-weight:bold;">@c.PresentCount</td>
+					<td style="color: #A9D6E5; font-weight:bold;">@c.AbsentCount</td>
+					<td>
+						<a asp-action="CourseDetails" asp-route-studentId="@Model.StudentId" asp-route-courseId="@c.CourseId" class="text-white icon">
+							<i class="bi bi-info-circle-fill"></i>
+						</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

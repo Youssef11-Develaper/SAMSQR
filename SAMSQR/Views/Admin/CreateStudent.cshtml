@@ -1,0 +1,48 @@
+﻿@model Student
+
+@{
+	ViewData["Title"] = "Create Students";
+	@section Styles {
+		<link href="~/css/admin/Create.css" rel="stylesheet" />
+	}
+}
+
+<div class="d-flex align-items-center mt-5 pt-3" style="height:70vh">
+	<form asp-action="CreateStudent" class="form container border border-2 pb-4 px-5" method="post">
+		<h3 class="text-center text-white mb-5 mt-4">Add New Student</h3>
+		<div class="form-floating mb-4">
+			<input asp-for="FullName" class="form-control fw-bold" autocomplete="username" aria-required="true" placeholder="" />
+			<label asp-for="FullName" class="form-label fw-bold">Name</label>
+			<span asp-validation-for="FullName" class="text-danger"></span>
+		</div>
+		<div class="from-group mb-4">
+			<select asp-for="startYear" asp-items="@ViewBag.LastFourYears" class="form-control py-3 fw-bold" style="color: #1d79b6">
+				<option value="" selected disabled>
+					Start Year Study?
+				</option>
+			</select>
+			<span asp-validation-for="startYear" class="text-danger"></span>
+		</div>
+		<div class="from-group mb-4">
+			<select asp-for="DepartmentId" asp-items="@ViewBag.DepartmentList" class="form-control py-3 fw-bold" style="color: #1d79b6">
+				<option value="" selected disabled>
+					Whiche Department?
+				</option>
+			</select>
+			<span asp-validation-for="DepartmentId" class="text-danger"></span>
+		</div>
+		<div class="from-group mb-4">
+			<select asp-for="classId" asp-items="@ViewBag.ClassList" class="form-control py-3 fw-bold" style="color: #1d79b6">
+				<option value="" selected disabled>
+					Whiche class?
+				</option>
+			</select>
+			<span asp-validation-for="classId" class="text-danger"></span>
+		</div>
+
+		<div class="form-group d-flex justify-content-center align-items-center">
+			<button type="submit" class="link me-4 fw-bold">Save</button>
+			<a asp-action="AllSystem" class="link fw-bold">Cancel</a>
+		</div>
+	</form>
+</div>

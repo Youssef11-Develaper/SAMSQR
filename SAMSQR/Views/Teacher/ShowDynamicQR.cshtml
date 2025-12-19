@@ -1,0 +1,37 @@
+﻿@{
+	ViewData["Title"] = "QR For Scan";
+	var sessionId = ViewBag.SessionId;
+	@section Styles {
+		<link href="~/css/profile.css" rel="stylesheet" />
+	}
+}
+
+<div class="text-center p-5 cardProfile">
+	<h2 class="text-white">Scan this code to attend</h2>
+
+	<p class="text-danger fw-bold">this code changes every 30 seconds</p>
+	<div class="my-4">
+		<img id="qrImage" src="@Url.Action("GetCurrentQR", "Teacher", new { sessionId })"
+			 alt="QR Code" style="width:350px; height:350px; border: 10px solid #fff; box-shadow: 0 0 20px rgba(0,0,0,0.3);" />
+	</div>
+
+	<div class="d-flex justify-content-evenly">
+
+	<div style="width: 200px;">
+		<p class="text-warning fw-bold">If there is a student who cannont scan the code</p>
+			<a href="@Url.Action("OpenCarniScanner", "Teacher", new { sessionId = ViewBag.SessionId })" style="background-color: #1f79b6; padding: 8px; border-radius: 10px; color: #FFF;">Scan QR</a>
+	</div>
+		<form id="endSessionForm" asp-action="EndSession" method="post">
+			<input type="hidden" name="sessionId" value="@ViewBag.SessionId" />
+			<button type="submit" class="btn btn-danger mt-3">End Session</button>
+		</form>
+	</div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+	setInterval(function () {
+		document.getElementById("qrImage").src =
+			"/Teacher/GetCurrentQR?sessionId=@sessionId&t=" + new Date().getTime();
+	}, 3000); 
+</script>
